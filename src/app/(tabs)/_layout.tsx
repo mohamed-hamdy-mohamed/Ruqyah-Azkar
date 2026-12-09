@@ -1,7 +1,7 @@
-import { Tabs } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
-import { ColorValue } from "react-native";
 import { colors, fonts } from "@/theme/tokens";
+import { Ionicons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
+import { ColorValue } from "react-native";
 
 const tab = (title: string, icon: keyof typeof Ionicons.glyphMap) => ({
   title,
