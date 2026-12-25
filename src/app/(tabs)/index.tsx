@@ -84,7 +84,9 @@ export default function Home() {
             <AppText variant="quran" style={{ fontSize: 28, lineHeight: 56, color: colors.surface }}>
               {hero.text}
             </AppText>
-            <AppText style={{ color: colors.goldSoft, fontSize: 13, textAlign: 'center' }}>{hero.source}</AppText>
+            {hero.source ? (
+              <AppText style={{ color: colors.goldSoft, fontSize: 13, textAlign: 'center' }}>{hero.source}</AppText>
+            ) : null}
           </View>
         ) : null}
         <Pressable

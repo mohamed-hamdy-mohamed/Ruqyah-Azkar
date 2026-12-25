@@ -20,18 +20,20 @@ export function DhikrCard({ categoryId, dhikr, onPress }: Props) {
 
   return (
     <Card style={{ flex: 1, gap: 16 }}>
-      <View
-        style={{
-          alignSelf: 'center',
-          backgroundColor: colors.goldSoft,
-          borderRadius: 999,
-          paddingVertical: 6,
-          paddingStart: 12,
-          paddingEnd: 12,
-        }}
-      >
-        <AppText style={{ color: colors.gold, fontSize: 13 }}>{dhikr.source}</AppText>
-      </View>
+      {dhikr.source ? (
+        <View
+          style={{
+            alignSelf: 'center',
+            backgroundColor: colors.goldSoft,
+            borderRadius: 999,
+            paddingVertical: 6,
+            paddingStart: 12,
+            paddingEnd: 12,
+          }}
+        >
+          <AppText style={{ color: colors.gold, fontSize: 13 }}>{dhikr.source}</AppText>
+        </View>
+      ) : null}
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }} showsVerticalScrollIndicator={false}>
         <AppText variant="quran" style={{ fontSize, lineHeight: fontSize * 2 }}>
           {dhikr.text}
