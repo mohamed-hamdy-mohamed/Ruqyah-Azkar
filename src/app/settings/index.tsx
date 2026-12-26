@@ -193,17 +193,23 @@ export default function SettingsScreen() {
       </Card>
 
       <Card>
-        <View
-          style={{
+        <Pressable
+          onPress={() => router.push('/settings/reminders')}
+          accessibilityRole="button"
+          style={({ pressed }) => ({
             flexDirection: 'row',
             alignItems: 'center',
             minHeight: 44,
-            opacity: 0.5,
-          }}
+            opacity: pressed ? 0.85 : 1,
+          })}
         >
           <AppText style={{ flex: 1 }}>تذكيرات الأذكار</AppText>
-          <AppText style={{ color: colors.muted }}>قريباً</AppText>
-        </View>
+          <Ionicons
+            name={I18nManager.isRTL ? 'chevron-back' : 'chevron-forward'}
+            size={18}
+            color={colors.muted}
+          />
+        </Pressable>
       </Card>
 
       <Card style={{ gap: space.md }}>

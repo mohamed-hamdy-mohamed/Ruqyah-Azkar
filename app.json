@@ -50,6 +50,12 @@
         {
           "locationWhenInUsePermission": "نستخدم موقعك لحساب اتجاه القبلة فقط"
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#14585A"
+        }
       ]
     ],
     "experiments": {

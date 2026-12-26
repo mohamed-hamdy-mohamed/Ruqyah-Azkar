@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Platform, Pressable, View } from 'react-native';
 import * as Linking from 'expo-linking';
 import Svg, { Circle, G, Line, Polygon, Rect, Text as SvgText } from 'react-native-svg';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -9,6 +9,7 @@ import { Card } from '@/components/ui/Card';
 import { Screen } from '@/components/ui/Screen';
 import { shortestDelta } from '@/features/qibla/math';
 import { useQibla } from '@/features/qibla/useQibla';
+import { useSettingsStore, type QiblaHeadingSource } from '@/features/settings/store';
 import { colors, fonts, radius, space } from '@/theme/tokens';
 
 const SIZE = 300;
@@ -92,6 +93,54 @@ function CompassDial({
   );
 }
 
+function formatDebug(value: number | null, digits = 1): string {
+  if (value == null || !Number.isFinite(value)) return 'n/a';
+  return value.toFixed(digits);
+}
+
+function SourceSwitch({
+  value,
+  onChange,
+}: {
+  value: QiblaHeadingSource;
+  onChange: (source: QiblaHeadingSource) => void;
+}) {
+  const options: { id: QiblaHeadingSource; label: string }[] = [
+    { id: 'location', label: 'الموقع' },
+    { id: 'sensors', label: 'الحساسات' },
+  ];
+
+  return (
+    <View style={{ flexDirection: 'row', gap: space.xs }}>
+      {options.map((option) => {
+        const selected = option.id === value;
+        return (
+          <Pressable
+            key={option.id}
+            onPress={() => onChange(option.id)}
+            accessibilityRole="button"
+            accessibilityState={{ selected }}
+            style={{
+              flex: 1,
+              minHeight: 36,
+              borderRadius: radius.sm,
+              borderWidth: 1,
+              borderColor: selected ? colors.primary : colors.border,
+              backgroundColor: selected ? colors.primarySoft : colors.surface,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <AppText style={{ fontSize: 13, fontFamily: selected ? fonts.uiBold : fonts.ui }}>
+              {option.label}
+            </AppText>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
 function ActionButton({ label, onPress }: { label: string; onPress: () => void }) {
   return (
     <Pressable
@@ -114,8 +163,25 @@ function ActionButton({ label, onPress }: { label: string; onPress: () => void }
 }
 
 export default function Qibla() {
-  const { status, bearing, distanceKm, heading, accuracy, aligned, retry } = useQibla();
+  const {
+    status,
+    bearing,
+    distanceKm,
+    heading,
+    accuracy,
+    aligned,
+    retry,
+    headingSource,
+    magHeading,
+    trueHeading,
+    latitude,
+    longitude,
+  } = useQibla();
+  const setQiblaHeadingSource = useSettingsStore((s) => s.setQiblaHeadingSource);
+  const [debugVisible, setDebugVisible] = useState(false);
   const wasAligned = useRef(false);
+  const delta = shortestDelta(bearing, heading);
+  const declination = trueHeading >= 0 ? trueHeading - magHeading : null;
 
   useEffect(() => {
     if (aligned && !wasAligned.current) {
@@ -126,7 +192,43 @@ export default function Qibla() {
 
   return (
     <Screen scroll tabScreen>
-      <AppText variant="title">القبلة</AppText>
+      <Pressable
+        onLongPress={() => setDebugVisible((visible) => !visible)}
+        delayLongPress={1000}
+        accessibilityRole="header"
+      >
+        <AppText variant="title">القبلة</AppText>
+      </Pressable>
+
+      {debugVisible ? (
+        <Card style={{ gap: space.sm, direction: 'ltr' }}>
+          <AppText style={{ fontSize: 11, fontFamily: fonts.ui, writingDirection: 'ltr' }}>
+            {`os: ${Platform.OS}`}
+          </AppText>
+          <AppText style={{ fontSize: 11, writingDirection: 'ltr' }}>{`source: ${headingSource}`}</AppText>
+          <AppText style={{ fontSize: 11, writingDirection: 'ltr' }}>
+            {`magHeading: ${formatDebug(magHeading)}`}
+          </AppText>
+          <AppText style={{ fontSize: 11, writingDirection: 'ltr' }}>
+            {`trueHeading: ${formatDebug(trueHeading)}`}
+          </AppText>
+          <AppText style={{ fontSize: 11, writingDirection: 'ltr' }}>{`accuracy: ${accuracy}`}</AppText>
+          <AppText style={{ fontSize: 11, writingDirection: 'ltr' }}>
+            {`smoothed: ${formatDebug(heading)}`}
+          </AppText>
+          <AppText style={{ fontSize: 11, writingDirection: 'ltr' }}>
+            {`bearing: ${formatDebug(bearing)}`}
+          </AppText>
+          <AppText style={{ fontSize: 11, writingDirection: 'ltr' }}>{`delta: ${formatDebug(delta)}`}</AppText>
+          <AppText style={{ fontSize: 11, writingDirection: 'ltr' }}>
+            {`lat/lon: ${formatDebug(latitude, 5)}, ${formatDebug(longitude, 5)}`}
+          </AppText>
+          <AppText style={{ fontSize: 11, writingDirection: 'ltr' }}>
+            {`declination: ${declination == null ? 'n/a' : formatDebug(declination)}`}
+          </AppText>
+          <SourceSwitch value={headingSource} onChange={setQiblaHeadingSource} />
+        </Card>
+      ) : null}
 
       {status === 'loading' ? (
         <View style={{ alignItems: 'center', gap: space.md, paddingVertical: space.xxl }}>

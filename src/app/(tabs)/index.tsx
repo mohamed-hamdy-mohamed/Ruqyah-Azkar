@@ -90,13 +90,23 @@ function CategoryTile({ category }: { category: Category }) {
   );
 }
 
-function OutlinedButton({ label }: { label: string }) {
+function OutlinedButton({
+  label,
+  onPress,
+  disabled,
+}: {
+  label: string;
+  onPress?: () => void;
+  disabled?: boolean;
+}) {
+  const isDisabled = Boolean(disabled) || !onPress;
   return (
     <Pressable
-      disabled
+      onPress={onPress}
+      disabled={isDisabled}
       accessibilityRole="button"
-      accessibilityState={{ disabled: true }}
-      style={{
+      accessibilityState={{ disabled: isDisabled }}
+      style={({ pressed }) => ({
         flex: 1,
         minHeight: 48,
         borderWidth: 1,
@@ -107,8 +117,8 @@ function OutlinedButton({ label }: { label: string }) {
         paddingStart: space.sm,
         paddingEnd: space.sm,
         backgroundColor: colors.surface,
-        opacity: 0.5,
-      }}
+        opacity: isDisabled ? 0.5 : pressed ? 0.85 : 1,
+      })}
     >
       <AppText
         style={{ fontFamily: fonts.uiBold, fontSize: 14, textAlign: "center" }}
@@ -286,8 +296,11 @@ export default function Home() {
       </View>
 
       <View style={{ flexDirection: "row", gap: space.md }}>
-        <OutlinedButton label="الرقية الشرعية" />
-        <OutlinedButton label="تذكيرات الأذكار" />
+        <OutlinedButton label="الرقية الشرعية" disabled />
+        <OutlinedButton
+          label="تذكيرات الأذكار"
+          onPress={() => router.push("/settings/reminders")}
+        />
       </View>
     </Screen>
   );

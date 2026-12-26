@@ -3,19 +3,15 @@ import { Ionicons } from "@expo/vector-icons";
 import type { BottomTabBarProps } from "expo-router/js-tabs";
 import { BlurView } from "expo-blur";
 import * as Haptics from "expo-haptics";
-import { useEffect, useState } from "react";
-import {
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type LayoutChangeEvent,
-} from "react-native";
+import { useEffect } from "react";
+import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, {
+  Easing,
+  FadeIn,
+  FadeOut,
   useAnimatedStyle,
   useSharedValue,
-  withSpring,
+  withTiming,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -24,12 +20,11 @@ export const TAB_BAR_HEIGHT = 68;
 const TAB_BAR_MARGIN = 20;
 const TAB_BAR_GAP = 12;
 const TAB_BAR_MIN_INSET = 8;
-const INDICATOR_HEIGHT = 52;
 const INDICATOR_RADIUS = 26;
-const SPRING = { damping: 18, stiffness: 220 };
+const ICON_TIMING = { duration: 150, easing: Easing.out(Easing.quad) };
+const PILL_FADE_MS = 160;
 
 type IconName = keyof typeof Ionicons.glyphMap;
-type ItemLayout = { x: number; width: number };
 
 const ICONS: Record<string, { focused: IconName; idle: IconName }> = {
   index: { focused: "home", idle: "home-outline" },
@@ -59,10 +54,10 @@ function TabIcon({
   color: string;
 }) {
   const icons = ICONS[routeName] ?? ICONS.index;
-  const scale = useSharedValue(focused ? 1.1 : 1);
+  const scale = useSharedValue(focused ? 1.06 : 1);
 
   useEffect(() => {
-    scale.value = withSpring(focused ? 1.1 : 1);
+    scale.value = withTiming(focused ? 1.06 : 1, ICON_TIMING);
   }, [focused, scale]);
 
   const animatedStyle = useAnimatedStyle(() => ({
@@ -80,6 +75,19 @@ function TabIcon({
   );
 }
 
+function ActivePill() {
+  return (
+    <Animated.View
+      pointerEvents="none"
+      entering={FadeIn.duration(PILL_FADE_MS)}
+      exiting={FadeOut.duration(PILL_FADE_MS)}
+      style={styles.pill}
+    >
+      <View style={styles.pillHighlight} />
+    </Animated.View>
+  );
+}
+
 export function GlassTabBar({
   state,
   descriptors,
@@ -87,34 +95,6 @@ export function GlassTabBar({
   navigateToTab,
   insets,
 }: BottomTabBarProps) {
-  const [layouts, setLayouts] = useState<Record<string, ItemLayout>>({});
-  const focusedKey = state.routes[state.index]?.key;
-  const focusedLayout = focusedKey ? layouts[focusedKey] : undefined;
-  const indicatorReady = focusedLayout != null;
-
-  const translateX = useSharedValue(0);
-  const indicatorWidth = useSharedValue(0);
-
-  useEffect(() => {
-    if (!focusedLayout) return;
-    translateX.value = withSpring(focusedLayout.x, SPRING);
-    indicatorWidth.value = withSpring(focusedLayout.width, SPRING);
-  }, [focusedLayout, indicatorWidth, translateX]);
-
-  const indicatorStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: translateX.value }],
-    width: indicatorWidth.value,
-  }));
-
-  const onItemLayout = (key: string, event: LayoutChangeEvent) => {
-    const { x, width } = event.nativeEvent.layout;
-    setLayouts((current) => {
-      const prev = current[key];
-      if (prev && prev.x === x && prev.width === width) return current;
-      return { ...current, [key]: { x, width } };
-    });
-  };
-
   return (
     <View
       pointerEvents="box-none"
@@ -140,16 +120,8 @@ export function GlassTabBar({
         />
         <View pointerEvents="none" style={styles.innerHairline} />
         <View style={styles.row}>
-          {indicatorReady ? (
-            <Animated.View
-              pointerEvents="none"
-              style={[styles.indicator, indicatorStyle]}
-            >
-              <View style={styles.indicatorHighlight} />
-            </Animated.View>
-          ) : null}
           {state.routes.map((route, index) => {
-            const focused = index === state.index;
+            const focused = state.index === index;
             const { options } = descriptors[route.key];
             const title =
               typeof options.title === "string" ? options.title : route.name;
@@ -179,12 +151,12 @@ export function GlassTabBar({
                 key={route.key}
                 onPress={onPress}
                 onLongPress={onLongPress}
-                onLayout={(event) => onItemLayout(route.key, event)}
                 accessibilityRole="tab"
                 accessibilityState={{ selected: focused }}
                 accessibilityLabel={title}
                 style={styles.item}
               >
+                {focused ? <ActivePill /> : null}
                 <TabIcon
                   routeName={route.name}
                   focused={focused}
@@ -192,13 +164,7 @@ export function GlassTabBar({
                 />
                 <Text
                   numberOfLines={1}
-                  style={[
-                    styles.label,
-                    {
-                      color,
-                      fontFamily: focused ? fonts.uiBold : fonts.ui,
-                    },
-                  ]}
+                  style={[styles.label, { color }]}
                 >
                   {title}
                 </Text>
@@ -255,18 +221,17 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 11,
+    fontFamily: fonts.ui,
   },
-  indicator: {
-    position: "absolute",
-    left: 0,
-    height: INDICATOR_HEIGHT,
+  pill: {
+    ...StyleSheet.absoluteFill,
     borderRadius: INDICATOR_RADIUS,
     backgroundColor: "rgba(20,88,90,0.12)",
     borderWidth: 1,
     borderColor: "rgba(20,88,90,0.28)",
     overflow: "hidden",
   },
-  indicatorHighlight: {
+  pillHighlight: {
     height: 1,
     backgroundColor: "rgba(255,255,255,0.8)",
   },
