@@ -3,11 +3,16 @@ import { Card } from "@/components/ui/Card";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Screen } from "@/components/ui/Screen";
 import { coreCategoryIds, getCategory } from "@/data/azkar";
-import { phaseCategoryId, phaseCopy, useCurrentPhase } from "@/features/azkar/phase";
+import {
+  phaseCategoryId,
+  phaseCopy,
+  useCurrentPhase,
+} from "@/features/azkar/phase";
 import { selectDoneCount, useAzkarStore } from "@/features/azkar/store";
 import type { Category, Dhikr } from "@/features/azkar/types";
 import { useSettingsStore } from "@/features/settings/store";
 import { colors, fonts, radius, space } from "@/theme/tokens";
+import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useEffect } from "react";
 import { Pressable, View } from "react-native";
@@ -29,14 +34,19 @@ function coreItems(): Dhikr[] {
 }
 
 function dhikrOfTheDay(date: Date): Dhikr | undefined {
-  const candidates = coreItems().filter((item) => item.text.length <= HERO_MAX_LEN);
+  const candidates = coreItems().filter(
+    (item) => item.text.length <= HERO_MAX_LEN,
+  );
   if (candidates.length === 0) return coreItems()[0];
   return candidates[dayOfYear(date) % candidates.length];
 }
 
 function heroItem(category: Category | undefined): Dhikr | undefined {
   if (!category || category.items.length === 0) return undefined;
-  return category.items.find((item) => item.text.length <= HERO_MAX_LEN) ?? category.items[0];
+  return (
+    category.items.find((item) => item.text.length <= HERO_MAX_LEN) ??
+    category.items[0]
+  );
 }
 
 function orderedCoreCategories(phaseId: string | null): Category[] {
@@ -48,7 +58,9 @@ function orderedCoreCategories(phaseId: string | null): Category[] {
       ids.unshift(phaseId as (typeof coreCategoryIds)[number]);
     }
   }
-  return ids.map((id) => getCategory(id)).filter((category): category is Category => Boolean(category));
+  return ids
+    .map((id) => getCategory(id))
+    .filter((category): category is Category => Boolean(category));
 }
 
 function CategoryTile({ category }: { category: Category }) {
@@ -166,10 +178,34 @@ export default function Home() {
   const goldLabel = timeAware ? "ذكر الآن" : "ذكر اليوم";
 
   return (
-    <Screen scroll>
-      <View style={{ gap: space.xs }}>
-        <AppText variant="title">السلام عليكم</AppText>
-        <AppText style={{ color: colors.muted, fontSize: 14 }}>{subtitle}</AppText>
+    <Screen scroll tabScreen>
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "flex-start",
+          justifyContent: "space-between",
+          gap: space.md,
+        }}
+      >
+        <View style={{ flex: 1, gap: space.xs }}>
+          <AppText variant="title">السلام عليكم</AppText>
+          <AppText style={{ color: colors.muted, fontSize: 14 }}>
+            {subtitle}
+          </AppText>
+        </View>
+        <Pressable
+          onPress={() => router.push("/settings")}
+          accessibilityRole="button"
+          accessibilityLabel="الإعدادات"
+          style={{
+            width: 44,
+            height: 44,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Ionicons name="settings-outline" size={24} color={colors.ink} />
+        </Pressable>
       </View>
 
       <View

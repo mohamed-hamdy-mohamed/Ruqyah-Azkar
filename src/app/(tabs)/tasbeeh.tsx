@@ -65,7 +65,7 @@ export default function Tasbeeh() {
   const { animatedStyle, onPress } = useTasbeehPress();
 
   return (
-    <Screen scroll>
+    <Screen scroll tabScreen>
       <AppText variant="title">التسبيح</AppText>
 
       <ScrollView

@@ -23,6 +23,7 @@ type AzkarState = {
   counts: Record<string, number>;
   increment: (categoryId: string, dhikrId: string, target: number) => number;
   ensureToday: () => void;
+  resetToday: () => void;
 };
 
 export const useAzkarStore = create<AzkarState>()(
@@ -41,6 +42,10 @@ export const useAzkarStore = create<AzkarState>()(
         const next = Math.min(current + 1, target);
         if (next !== current) set({ counts: { ...get().counts, [key]: next } });
         return next;
+      },
+      resetToday: () => {
+        get().ensureToday();
+        set({ counts: {} });
       },
     }),
     {

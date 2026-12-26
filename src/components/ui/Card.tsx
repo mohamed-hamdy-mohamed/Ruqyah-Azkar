@@ -1,5 +1,5 @@
-import { View, ViewProps } from 'react-native';
-import { colors, radius } from '@/theme/tokens';
+import { colors, radius } from "@/theme/tokens";
+import { View, ViewProps } from "react-native";
 
 export function Card({ style, children, ...rest }: ViewProps) {
   return (

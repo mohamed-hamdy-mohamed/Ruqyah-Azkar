@@ -1,3 +1,4 @@
+import { useTabBarSpace } from '@/components/navigation/GlassTabBar';
 import { ReactNode } from 'react';
 import { ScrollView, StyleProp, View, ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -6,15 +7,17 @@ import { colors, space } from '@/theme/tokens';
 type Props = {
   children: ReactNode;
   scroll?: boolean;
+  tabScreen?: boolean;
   style?: StyleProp<ViewStyle>;
   contentContainerStyle?: StyleProp<ViewStyle>;
 };
 
-export function Screen({ children, scroll, style, contentContainerStyle }: Props) {
+export function Screen({ children, scroll, tabScreen, style, contentContainerStyle }: Props) {
   const insets = useSafeAreaInsets();
+  const tabBarSpace = useTabBarSpace();
   const padding = {
     paddingTop: insets.top + space.sm,
-    paddingBottom: insets.bottom + space.xxl,
+    paddingBottom: tabScreen ? tabBarSpace : insets.bottom + space.xxl,
     paddingStart: space.lg,
     paddingEnd: space.lg,
   };
