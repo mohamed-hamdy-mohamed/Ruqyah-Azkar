@@ -1,0 +1,14 @@
+{
+  "id": "hisn-5",
+  "title": "دعاء الخروج من الخلاء",
+  "items": [
+    {
+      "id": "hisn-5-001",
+      "type": "dhikr",
+      "text": "(غُفْرَانَكَ).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:5:1"
+    }
+  ]
+}

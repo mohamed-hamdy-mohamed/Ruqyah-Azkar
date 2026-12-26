@@ -1,0 +1,14 @@
+{
+  "id": "hisn-82",
+  "title": "دعاء الغضب",
+  "items": [
+    {
+      "id": "hisn-82-001",
+      "type": "dhikr",
+      "text": "((أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:82:1"
+    }
+  ]
+}

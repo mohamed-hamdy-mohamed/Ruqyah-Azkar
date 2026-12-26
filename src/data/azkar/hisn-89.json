@@ -1,0 +1,14 @@
+{
+  "id": "hisn-89",
+  "title": "الدعاء لمن قال إني أحبك في الله",
+  "items": [
+    {
+      "id": "hisn-89-001",
+      "type": "dhikr",
+      "text": "((أَحَبَّكَ الَّذِي أَحْبَبْتَنِي لَهُ)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:89:1"
+    }
+  ]
+}

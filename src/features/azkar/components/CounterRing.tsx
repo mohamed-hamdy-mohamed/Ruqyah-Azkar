@@ -1,48 +1,86 @@
+import { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { AppText } from '@/components/ui/AppText';
-import { colors } from '@/theme/tokens';
+import { colors, fonts } from '@/theme/tokens';
 
-const SIZE = 132;
-const STROKE = 10;
-const RADIUS = (SIZE - STROKE) / 2;
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+const DEFAULT_SIZE = 132;
+const DEFAULT_STROKE = 10;
 
 type Props = {
   count: number;
   target: number;
-  onPress: () => void;
+  onPress?: () => void;
+  size?: number;
+  strokeWidth?: number;
+  countFontSize?: number;
+  children?: ReactNode;
 };
 
-export function CounterRing({ count, target, onPress }: Props) {
+export function CounterRing({
+  count,
+  target,
+  onPress,
+  size = DEFAULT_SIZE,
+  strokeWidth = DEFAULT_STROKE,
+  countFontSize,
+  children,
+}: Props) {
+  const radius = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
   const ratio = target <= 0 ? 0 : Math.min(1, count / target);
-  const dash = CIRCUMFERENCE * ratio;
+  const dash = circumference * ratio;
+  const fontSize = countFontSize ?? (size >= 200 ? 72 : 36);
+  const lineHeight = Math.round(fontSize * 1.22);
+  const subtitle = target <= 0 ? 'مفتوح' : `من ${target}`;
+
+  const content = (
+    <>
+      <Svg width={size} height={size} style={{ position: 'absolute', transform: [{ rotate: '-90deg' }] }}>
+        <Circle cx={size / 2} cy={size / 2} r={radius} stroke={colors.border} strokeWidth={strokeWidth} fill="none" />
+        <Circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          stroke={colors.primary}
+          strokeWidth={strokeWidth}
+          fill="none"
+          strokeDasharray={`${dash} ${circumference}`}
+        />
+      </Svg>
+      <View pointerEvents="none" style={{ alignItems: 'center' }}>
+        {children ?? (
+          <>
+            <AppText variant="title" style={{ fontSize, lineHeight, fontFamily: fonts.uiBold }}>
+              {count}
+            </AppText>
+            <AppText style={{ color: colors.muted, fontSize: size >= 200 ? 16 : 14 }}>{subtitle}</AppText>
+          </>
+        )}
+      </View>
+    </>
+  );
+
+  const box = {
+    width: size,
+    height: size,
+    alignSelf: 'center' as const,
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
+  };
+
+  if (!onPress) {
+    return <View style={box}>{content}</View>;
+  }
 
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel="اضغط للعدّ"
-      style={{ width: SIZE, height: SIZE, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }}
+      style={box}
     >
-      <Svg width={SIZE} height={SIZE} style={{ position: 'absolute', transform: [{ rotate: '-90deg' }] }}>
-        <Circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} stroke={colors.border} strokeWidth={STROKE} fill="none" />
-        <Circle
-          cx={SIZE / 2}
-          cy={SIZE / 2}
-          r={RADIUS}
-          stroke={colors.primary}
-          strokeWidth={STROKE}
-          fill="none"
-          strokeDasharray={`${dash} ${CIRCUMFERENCE}`}
-        />
-      </Svg>
-      <View pointerEvents="none" style={{ alignItems: 'center' }}>
-        <AppText variant="title" style={{ fontSize: 36, lineHeight: 44 }}>
-          {count}
-        </AppText>
-        <AppText style={{ color: colors.muted, fontSize: 14 }}>من {target}</AppText>
-      </View>
+      {content}
     </Pressable>
   );
 }

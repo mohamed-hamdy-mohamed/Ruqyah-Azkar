@@ -1,0 +1,14 @@
+{
+  "id": "hisn-93",
+  "title": "الدعاء لمن قال بارك الله فيك",
+  "items": [
+    {
+      "id": "hisn-93-001",
+      "type": "dhikr",
+      "text": "((وَفِيكَ بَارَكَ اللَّهُ)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:93:1"
+    }
+  ]
+}

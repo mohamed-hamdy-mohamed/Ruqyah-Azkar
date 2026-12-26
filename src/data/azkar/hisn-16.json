@@ -1,0 +1,22 @@
+{
+  "id": "hisn-16",
+  "title": "الدعاء لمن لبس ثوبا جديدا",
+  "items": [
+    {
+      "id": "hisn-16-001",
+      "type": "dhikr",
+      "text": "(تُبْلِي وَيُخْلِفُ اللَّهُ تَعَالَى)",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:16:1"
+    },
+    {
+      "id": "hisn-16-002",
+      "type": "dhikr",
+      "text": "(اِلْبَسْ جَدِيداً وَعِشْ حَمِيداً وَمُتْ شَهِيداً).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:16:2"
+    }
+  ]
+}

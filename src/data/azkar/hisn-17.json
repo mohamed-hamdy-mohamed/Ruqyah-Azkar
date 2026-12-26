@@ -1,0 +1,14 @@
+{
+  "id": "hisn-17",
+  "title": "ما يقول إذا وضع ثوبه",
+  "items": [
+    {
+      "id": "hisn-17-001",
+      "type": "dhikr",
+      "text": "(بِسْمِ اللَّهِ).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:17:1"
+    }
+  ]
+}

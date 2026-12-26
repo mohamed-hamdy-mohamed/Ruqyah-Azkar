@@ -1,0 +1,30 @@
+{
+  "id": "hisn-45",
+  "title": "دعاء طرد الشيطان و وساوسه",
+  "items": [
+    {
+      "id": "hisn-45-001",
+      "type": "dhikr",
+      "text": "((الْاسْتِعَاذَةُ بِاللَّهِ مِنْهُ)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:45:1"
+    },
+    {
+      "id": "hisn-45-002",
+      "type": "dhikr",
+      "text": "((الْأَذَانُ)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:45:2"
+    },
+    {
+      "id": "hisn-45-003",
+      "type": "dhikr",
+      "text": "((الْأَذْكَارُ وَقِرَاءَةُ الْقُرْآنِ)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:45:3"
+    }
+  ]
+}

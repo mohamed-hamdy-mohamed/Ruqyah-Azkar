@@ -9,7 +9,7 @@ const dataDir = join(root, 'src/data/azkar');
 const release = process.argv.includes('--release');
 
 const itemSchema = z.object({
-  id: z.string().regex(/^[a-z-]+-\d{3}$/),
+  id: z.string().regex(/^[a-z0-9-]+-\d{3}$/),
   type: z.enum(['quran', 'dhikr']),
   text: z.string(),
   count: z.number().int().min(1).max(1000),

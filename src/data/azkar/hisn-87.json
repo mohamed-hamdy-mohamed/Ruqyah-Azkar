@@ -1,0 +1,14 @@
+{
+  "id": "hisn-87",
+  "title": "الدعاء لمن صنع إليك معروفا",
+  "items": [
+    {
+      "id": "hisn-87-001",
+      "type": "dhikr",
+      "text": "((جَزَاكَ اللَّهُ خَيْراً)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:87:1"
+    }
+  ]
+}

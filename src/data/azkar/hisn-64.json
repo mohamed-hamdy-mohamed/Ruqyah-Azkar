@@ -1,0 +1,14 @@
+{
+  "id": "hisn-64",
+  "title": "الدعاء إذا نزل المطر",
+  "items": [
+    {
+      "id": "hisn-64-001",
+      "type": "dhikr",
+      "text": "((اللَّهُمَّ صَيِّباً نَافِعاً)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:64:1"
+    }
+  ]
+}

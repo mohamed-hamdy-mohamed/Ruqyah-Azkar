@@ -1,0 +1,14 @@
+{
+  "id": "hisn-39",
+  "title": "ما يقول من خاف قوما",
+  "items": [
+    {
+      "id": "hisn-39-001",
+      "type": "dhikr",
+      "text": "((اللَّهُمَّ اكْفِنِيهِمْ بِمَا شِئْتَ)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:39:1"
+    }
+  ]
+}

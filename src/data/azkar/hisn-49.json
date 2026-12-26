@@ -1,0 +1,22 @@
+{
+  "id": "hisn-49",
+  "title": "الدعاء للمريض في عيادته",
+  "items": [
+    {
+      "id": "hisn-49-001",
+      "type": "dhikr",
+      "text": "((لاَ بأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:49:1"
+    },
+    {
+      "id": "hisn-49-002",
+      "type": "dhikr",
+      "text": "((أَسْأَلُ اللَّهَ الْعَظيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفيَكَ)) (سبع مرات).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:49:2"
+    }
+  ]
+}

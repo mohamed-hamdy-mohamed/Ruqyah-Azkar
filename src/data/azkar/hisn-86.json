@@ -1,0 +1,14 @@
+{
+  "id": "hisn-86",
+  "title": "الدعاء لمن قال غفر الله لك",
+  "items": [
+    {
+      "id": "hisn-86-001",
+      "type": "dhikr",
+      "text": "((وَلَكَ)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:86:1"
+    }
+  ]
+}

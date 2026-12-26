@@ -1,0 +1,14 @@
+{
+  "id": "hisn-126",
+  "title": "ما يقال عند الفزع",
+  "items": [
+    {
+      "id": "hisn-126-001",
+      "type": "dhikr",
+      "text": "((لاَ إِلَهَ إِلاَّ اللَّهُ!)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:126:1"
+    }
+  ]
+}

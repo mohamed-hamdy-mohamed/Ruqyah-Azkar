@@ -1,0 +1,14 @@
+{
+  "id": "hisn-90",
+  "title": "الدعاء لمن عرض عليك ماله",
+  "items": [
+    {
+      "id": "hisn-90-001",
+      "type": "dhikr",
+      "text": "((بَارَكَ اللَّهُ لَكَ فِي أَهْلِكَ وَمَالِكَ)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:90:1"
+    }
+  ]
+}

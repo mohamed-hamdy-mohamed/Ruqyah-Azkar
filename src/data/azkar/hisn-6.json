@@ -1,0 +1,14 @@
+{
+  "id": "hisn-6",
+  "title": "الذكر قبل الوضوء",
+  "items": [
+    {
+      "id": "hisn-6-001",
+      "type": "dhikr",
+      "text": "(بِسْمِ اللَّهِ).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:6:1"
+    }
+  ]
+}

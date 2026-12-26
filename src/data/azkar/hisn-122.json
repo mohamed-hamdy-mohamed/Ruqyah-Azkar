@@ -1,0 +1,22 @@
+{
+  "id": "hisn-122",
+  "title": "دعاء التعجب والأمر السار",
+  "items": [
+    {
+      "id": "hisn-122-001",
+      "type": "dhikr",
+      "text": "((سُبْحَانَ اللَّهِ!)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:122:1"
+    },
+    {
+      "id": "hisn-122-002",
+      "type": "dhikr",
+      "text": "((اللَّهُ أَكْبَرُ!)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:122:2"
+    }
+  ]
+}

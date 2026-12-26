@@ -15,3 +15,12 @@ export const categoryMappings: CategoryMapping[] = [
 export function normalizeCategoryName(name: string): string {
   return name.trim().replace(/\s+/g, ' ');
 }
+
+/** NFKC + cleanup for auto-imported category titles only. Never apply to item text. */
+export function normalizeImportedTitle(name: string): string {
+  return name
+    .normalize('NFKC')
+    .replace(/[\u200C\u200D]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}

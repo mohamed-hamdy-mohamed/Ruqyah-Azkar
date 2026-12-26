@@ -1,0 +1,14 @@
+{
+  "id": "hisn-59",
+  "title": "الدعاء بعد دفن الميت",
+  "items": [
+    {
+      "id": "hisn-59-001",
+      "type": "dhikr",
+      "text": "((اللَّهُمَّ اغْفِرْ لَهُ، اللَّهُمَّ ثَبِّتْهُ)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:59:1"
+    }
+  ]
+}

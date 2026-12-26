@@ -1,0 +1,14 @@
+{
+  "id": "hisn-99",
+  "title": "الدعاء إذا تعس المركوب",
+  "items": [
+    {
+      "id": "hisn-99-001",
+      "type": "dhikr",
+      "text": "((بِسْمِ اللَّهِ)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:99:1"
+    }
+  ]
+}

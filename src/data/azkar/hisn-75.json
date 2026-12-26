@@ -1,0 +1,14 @@
+{
+  "id": "hisn-75",
+  "title": "ما يقول الصائم إذا سابه أحد",
+  "items": [
+    {
+      "id": "hisn-75-001",
+      "type": "dhikr",
+      "text": "((إِنِّي صَائِمٌ، إِنِّي صَائِمٌ)).",
+      "count": 1,
+      "status": "imported",
+      "origin": "adhkar-json:75:1"
+    }
+  ]
+}
